@@ -54,7 +54,17 @@ public:
 
 	wxString		formatArgvForSupportMessage(void);
 
+public:
+	// values of GPL_MISC_APPEARANCE
+	enum { APPEARANCE_SYSTEM=0, APPEARANCE_LIGHT=1, APPEARANCE_DARK=2 };
+
+	void			applyAppearance(void);
+
 private:
+	void			onSysColourChanged(wxSysColourChangedEvent & e);
+	bool			_isDarkAppearance(void) const;
+	static void		_cb_appearance(void * pThis, const util_cbl_arg & arg);
+
 	bool			_OnInit_cl_args(void);
 	void			_cleanup(void);
 	void			_init_help(void);

@@ -29,7 +29,7 @@ private:
 	util_cbl	m_cbl;
 
 public:
-	_val(E id, T def, const wxChar * szKey)
+	_val(E id, T def, const wxString & szKey)
 		: m_key(szKey),
 		  m_id(id),
 		  m_def(def)
@@ -104,15 +104,27 @@ public:
 	
 	T set(T vNew)
 		{
+			T vOld = setNoNotify(vNew);
+			
+			if (vNew != vOld)		// only need to send change notification if the value actully changed.
+				notify();
+	
+			return vOld;
+		};
+
+	T setNoNotify(T vNew)
+		{
 			T vOld = m_cur;
 			m_cur = vNew;
 
 			_update_registry();
-			
-			if (vNew != vOld)		// only need to send change notification if the value actully changed.
-				m_cbl.callAll( util_cbl_arg(NULL,(long)m_id) );
-	
+
 			return vOld;
+		};
+
+	void notify(void)
+		{
+			m_cbl.callAll( util_cbl_arg(NULL,(long)m_id) );
 		};
 
 	wxString getKey(void) const
@@ -158,6 +170,25 @@ typedef TVecString::iterator					TVecStringIterator;
 static TVecLong *		s_longs		= NULL;		// our cache of long parameters
 static TVecString *		s_strings	= NULL;		// our cache of string parameters
 
+// color props (GPC) have a second value that is used while the dark
+// appearance is active.  this vector is indexed by GPL id and has NULL
+// for all props that are not colors.  callbacks are always registered
+// on (and fired from) the normal (light) value in s_longs.
+
+static TVecLong *		s_darkLongs	= NULL;
+static bool				s_bDark		= false;	// dark appearance active
+static int				s_nForceLight = 0;		// >0 while a LightPaletteScope exists (printing)
+
+static TValLong * _active_long(GlobalProps::EnumGPL gpl)
+{
+	TValLong * pDark = (*s_darkLongs)[gpl];
+
+	if (pDark && s_bDark && (s_nForceLight == 0))
+		return pDark;
+
+	return (*s_longs)[gpl];
+}
+
 //////////////////////////////////////////////////////////////////
 
 GlobalProps::GlobalProps(const wxChar * szAppName, const wxChar * szVendorName)
@@ -169,6 +200,7 @@ GlobalProps::GlobalProps(const wxChar * szAppName, const wxChar * szVendorName)
 
 	s_longs = new TVecLong();
 	s_strings = new TVecString();
+	s_darkLongs = new TVecLong();
 	
 	// defer most of our init until after the app is ready (see OnInit()).
 }
@@ -180,9 +212,16 @@ void GlobalProps::OnInit(void)
 	// load all global props from the persistent registry/ini/config/etc
 	// and/or load from built-in defaults.
 
+	s_darkLongs->assign(__GPL__COUNT__, NULL);
+
 #define GPL(id,path,def)	s_longs  ->push_back( new TValLong  ((GPL_##id),(def),(path)) );
 #define GPS(id,path,def)	s_strings->push_back( new TValString((GPS_##id),(def),(path)) );
+#define GPC(id,path,def,darkdef)																\
+							GPL(id,path,def)													\
+							(*s_darkLongs)[GPL_##id] = new TValLong((GPL_##id),(darkdef),		\
+																	wxString(_T("Dark/")) + (path));
 #include <util_GlobalProps__defs.h>
+#undef GPC
 #undef GPL
 #undef GPS
 
@@ -203,6 +242,11 @@ GlobalProps::~GlobalProps(void)
 	for (TVecStringIterator itString=s_strings->begin(); itString<s_strings->end(); itString++)
 		delete (*itString);
 
+	for (TVecLongIterator itDark=s_darkLongs->begin(); itDark<s_darkLongs->end(); itDark++)
+		if (*itDark)
+			delete (*itDark);
+
+	DELETEP(s_darkLongs);
 	DELETEP(s_longs);
 	DELETEP(s_strings);
 
@@ -243,10 +287,52 @@ void GlobalProps::setColor(EnumGPL gpl, wxColor & rColor)
 
 //////////////////////////////////////////////////////////////////
 
-long GlobalProps::getLong(EnumGPL gpl, bool bDefault)								const	{ return (*s_longs)[gpl]->get(bDefault); }
-long GlobalProps::getLongUncached(EnumGPL gpl, bool bDefault)								{ return (*s_longs)[gpl]->getUncached(bDefault); }
-long GlobalProps::setLong(EnumGPL gpl, long lValue)											{ return (*s_longs)[gpl]->set(lValue); }
-wxString GlobalProps::getLongKey(EnumGPL gpl)										const	{ return (*s_longs)[gpl]->getKey(); }
+long GlobalProps::getLong(EnumGPL gpl, bool bDefault)								const	{ return _active_long(gpl)->get(bDefault); }
+long GlobalProps::getLongUncached(EnumGPL gpl, bool bDefault)								{ return _active_long(gpl)->getUncached(bDefault); }
+wxString GlobalProps::getLongKey(EnumGPL gpl)										const	{ return _active_long(gpl)->getKey(); }
+
+long GlobalProps::setLong(EnumGPL gpl, long lValue)
+{
+	// set the value that is currently active (light or dark), but always
+	// notify the callbacks registered on the light value.
+
+	long lOld = _active_long(gpl)->setNoNotify(lValue);
+
+	if (lOld != lValue)
+		(*s_longs)[gpl]->notify();
+
+	return lOld;
+}
+
+//////////////////////////////////////////////////////////////////
+
+bool GlobalProps::isDarkPalette(void) const
+{
+	return (s_bDark && (s_nForceLight == 0));
+}
+
+void GlobalProps::setDarkPalette(bool bDark)
+{
+	if (bDark == s_bDark)
+		return;
+
+	s_bDark = bDark;
+
+	// every color prop just changed its value, so let all the
+	// windows that watch them rebuild their pens/brushes/attrs.
+
+	for (int k=0; k<__GPL__COUNT__; k++)
+		if ((*s_darkLongs)[k])
+			(*s_longs)[k]->notify();
+}
+
+wxColour GlobalProps::pickColor(const wxColour & clrLight, const wxColour & clrDark) const
+{
+	return ((isDarkPalette()) ? clrDark : clrLight);
+}
+
+GlobalProps::LightPaletteScope::LightPaletteScope(void)		{ s_nForceLight++; }
+GlobalProps::LightPaletteScope::~LightPaletteScope(void)	{ s_nForceLight--; }
 void GlobalProps::addLongCB(EnumGPL gpl, util_cbl_fn pfn, void * pData)						{ (*s_longs)[gpl]->addCB(pfn,pData); }
 void GlobalProps::delLongCB(EnumGPL gpl, util_cbl_fn pfn, void * pData)						{ (*s_longs)[gpl]->delCB(pfn,pData); }
 

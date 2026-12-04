@@ -104,7 +104,7 @@ ViewFilePanel::ViewFilePanel(wxWindow * pParent, long style, ViewFile * pViewFil
 	SetBackgroundStyle(wxBG_STYLE_CUSTOM);		// needed for wxAutoBufferedPaintDC()
 
 	m_timer_MyMouse.SetOwner(this,wxID_ANY);
-	SetBackgroundColour(*wxWHITE);
+	SetBackgroundColour(gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_WINDOW_BG));
 	gpViewFileFont->addChangeCB(s_cb_font_change,this);
 
 	m_bShowLineNumbers = pViewFile->getShowLineNumbers();

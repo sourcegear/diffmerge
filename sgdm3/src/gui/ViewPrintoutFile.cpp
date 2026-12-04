@@ -207,6 +207,10 @@ bool ViewPrintoutFile::OnPrintPage(int kPageGiven)
 	}
 	//wxLogTrace(wxTRACE_Messages, _T("OnPrintPage: [%d] --> [page %d%c]"), kPageGiven, kPage, (L"abc")[kPanel]);
 
+	// we print on white paper, so always use the light colors
+	// (even when the dark appearance is active on screen).
+	GlobalProps::LightPaletteScope lightPalette;
+
 	//////////////////////////////////////////////////////////////////
 
 	wxDC * dc = GetDC();
@@ -227,12 +231,12 @@ bool ViewPrintoutFile::OnPrintPage(int kPageGiven)
 	// we do use colors but we don't fill in text backgrounds.
 	//////////////////////////////////////////////////////////////////
 
-	dc->SetBackgroundMode(wxTRANSPARENT);
+	dc->SetBackgroundMode(wxBRUSHSTYLE_TRANSPARENT);
 
-	wxPen penRule( wxColor(0x00,0x00,0x00), 1, wxSOLID);
-	wxPen penNone( wxColor(0x00,0x00,0x00), 1, wxTRANSPARENT);
+	wxPen penRule( wxColor(0x00,0x00,0x00), 1, wxPENSTYLE_SOLID);
+	wxPen penNone( wxColor(0x00,0x00,0x00), 1, wxPENSTYLE_TRANSPARENT);
 
-	wxBrush brushVoid(gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG), wxBDIAGONAL_HATCH);	// hatched brush for filling voids
+	wxBrush brushVoid(gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG), wxBRUSHSTYLE_BDIAGONAL_HATCH);	// hatched brush for filling voids
 
 	//////////////////////////////////////////////////////////////////
 	

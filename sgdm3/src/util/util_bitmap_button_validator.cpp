@@ -57,7 +57,7 @@ void BitmapButtonValidator::_setButtonColor(void)
 	wxMemoryDC dc;
 	dc.SelectObject(bitmap);
 //	dc.SetPen(wxNullPen);	// causes assert/crash on GTK
-	dc.SetBrush(wxBrush(*m_pClr,wxSOLID));
+	dc.SetBrush(wxBrush(*m_pClr,wxBRUSHSTYLE_SOLID));
 	dc.DrawRectangle(0,0,w,h);
 	dc.SetBrush(wxNullBrush);
 	dc.SelectObject(wxNullBitmap);

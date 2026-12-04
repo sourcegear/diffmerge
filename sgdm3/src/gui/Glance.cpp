@@ -80,7 +80,7 @@ Glance::Glance(wxWindow * pParent, long style, ViewFile * pViewFile, long kSync)
 	  m_bWeCapturedTheMouse(false)
 {
 	SetBackgroundStyle(wxBG_STYLE_CUSTOM);		// needed for wxAutoBufferedPaintDC()
-	SetBackgroundColour(*wxWHITE);
+	SetBackgroundColour(gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_WINDOW_BG));
 }
 
 Glance::~Glance(void)
@@ -508,7 +508,7 @@ void Glance2::_drawExpanded(wxAutoBufferedPaintDC & dc)
 
 	// create pens & brushes here so we don't need to do it on each iteration.
 
-	wxPen penNone(*wxBLACK,1,wxTRANSPARENT);	// a null pen because we don't want borders on DrawRectangle()
+	wxPen penNone(*wxBLACK,1,wxPENSTYLE_TRANSPARENT);	// a null pen because we don't want borders on DrawRectangle()
 	dc.SetPen(penNone);
 
 	wxBrush * aBrushes[X__LIMIT];
@@ -580,7 +580,7 @@ void Glance2::_draw_bars(wxAutoBufferedPaintDC & dc, long yBarStart, long yBarEn
 
 	if (yBarEndT0 == yBarEndT1)
 	{
-		dc.SetPen(*wxBLACK_PEN);
+		dc.SetPen(wxPen(gpGlobalProps->pickColor(*wxBLACK, wxColour(0xd0,0xd0,0xd0))));
 		dc.DrawLine(                  0,yBarStart,                   0,yBarEndT0);
 		dc.DrawLine(                  1,yBarStart,                   1,yBarEndT0);
 		dc.DrawLine(xPixelsClientSize-2,yBarStart, xPixelsClientSize-2,yBarEndT0);
@@ -591,7 +591,7 @@ void Glance2::_draw_bars(wxAutoBufferedPaintDC & dc, long yBarStart, long yBarEn
 		long yBarEndMin = MyMin(yBarEndT0,yBarEndT1);
 		long yBarEndMax = MyMax(yBarEndT0,yBarEndT1);
 
-		dc.SetPen(*wxBLACK_PEN);
+		dc.SetPen(wxPen(gpGlobalProps->pickColor(*wxBLACK, wxColour(0xd0,0xd0,0xd0))));
 		dc.DrawLine(                  0,yBarStart,                   0,yBarEndMin);
 		dc.DrawLine(                  1,yBarStart,                   1,yBarEndMin);
 		dc.DrawLine(xPixelsClientSize-2,yBarStart, xPixelsClientSize-2,yBarEndMin);
@@ -851,7 +851,7 @@ void Glance3::_drawExpanded(wxAutoBufferedPaintDC & dc)
 
 	// create pens & brushes here so we don't need to do it on each iteration.
 
-	wxPen penNone(*wxBLACK,1,wxTRANSPARENT);	// a null pen because we don't want borders on DrawRectangle()
+	wxPen penNone(*wxBLACK,1,wxPENSTYLE_TRANSPARENT);	// a null pen because we don't want borders on DrawRectangle()
 	dc.SetPen(penNone);
 
 	wxBrush * aBrushes[X__LIMIT];
@@ -931,7 +931,7 @@ void Glance3::_draw_bars(wxAutoBufferedPaintDC & dc, long yBarStart, long yBarEn
 
 	if ((yBarEndT0 == yBarEndT1) && (yBarEndT0 == yBarEndT2))
 	{
-		dc.SetPen(*wxBLACK_PEN);
+		dc.SetPen(wxPen(gpGlobalProps->pickColor(*wxBLACK, wxColour(0xd0,0xd0,0xd0))));
 		dc.DrawLine(                  0,yBarStart,                   0,yBarEndT0);
 		dc.DrawLine(                  1,yBarStart,                   1,yBarEndT0);
 		dc.DrawLine(xPixelsClientSize-2,yBarStart, xPixelsClientSize-2,yBarEndT0);
@@ -942,7 +942,7 @@ void Glance3::_draw_bars(wxAutoBufferedPaintDC & dc, long yBarStart, long yBarEn
 		long yBarEndMin = MyMin(yBarEndT0,yBarEndT1);	yBarEndMin = MyMin(yBarEndMin,yBarEndT2);
 		long yBarEndMax = MyMax(yBarEndT0,yBarEndT1);	yBarEndMax = MyMax(yBarEndMax,yBarEndT2);
 
-		dc.SetPen(*wxBLACK_PEN);
+		dc.SetPen(wxPen(gpGlobalProps->pickColor(*wxBLACK, wxColour(0xd0,0xd0,0xd0))));
 		dc.DrawLine(                  0,yBarStart,                   0,yBarEndMin);
 		dc.DrawLine(                  1,yBarStart,                   1,yBarEndMin);
 		dc.DrawLine(xPixelsClientSize-2,yBarStart, xPixelsClientSize-2,yBarEndMin);
@@ -1263,25 +1263,25 @@ void Glance::_initHitVectors(int yPixelsClientSize)
 void Glance2::_getPens(wxPen ** paPens)
 {
 	paPens[X__ZERO    ] = NULL;
-	paPens[X_EQ       ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_ALL_EQ_BG),        1,wxSOLID );
-	paPens[X_VOID     ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG),          1,wxSOLID );
-	paPens[X_OMITTED  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_OMIT_FG),          1,wxSOLID );
-	paPens[X_CHG_UNIMP] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_NONE_EQ_UNIMP_FG), 1,wxSOLID );
+	paPens[X_EQ       ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_ALL_EQ_BG),        1,wxPENSTYLE_SOLID );
+	paPens[X_VOID     ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG),          1,wxPENSTYLE_SOLID );
+	paPens[X_OMITTED  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_OMIT_FG),          1,wxPENSTYLE_SOLID );
+	paPens[X_CHG_UNIMP] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_NONE_EQ_UNIMP_FG), 1,wxPENSTYLE_SOLID );
 	paPens[X_CON_UNIMP] = NULL;
-	paPens[X_CHG_IMP  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_NONE_EQ_FG),       1,wxSOLID );
+	paPens[X_CHG_IMP  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_NONE_EQ_FG),       1,wxPENSTYLE_SOLID );
 	paPens[X_CON_IMP  ] = NULL;
 }
 
 void Glance3::_getPens(wxPen ** paPens)
 {
 	paPens[X__ZERO    ] = NULL;
-	paPens[X_EQ       ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_ALL_EQ_BG),         1,wxSOLID );
-	paPens[X_VOID     ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG),           1,wxSOLID );
-	paPens[X_OMITTED  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_OMIT_FG),           1,wxSOLID );
-	paPens[X_CHG_UNIMP] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SUB_UNIMP_FG),      1,wxSOLID );
-	paPens[X_CON_UNIMP] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_CONFLICT_UNIMP_FG), 1,wxSOLID );
-	paPens[X_CHG_IMP  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SUB_NOTEQUAL_FG),   1,wxSOLID );
-	paPens[X_CON_IMP  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_CONFLICT_FG),       1,wxSOLID );
+	paPens[X_EQ       ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_ALL_EQ_BG),         1,wxPENSTYLE_SOLID );
+	paPens[X_VOID     ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG),           1,wxPENSTYLE_SOLID );
+	paPens[X_OMITTED  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_OMIT_FG),           1,wxPENSTYLE_SOLID );
+	paPens[X_CHG_UNIMP] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SUB_UNIMP_FG),      1,wxPENSTYLE_SOLID );
+	paPens[X_CON_UNIMP] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_CONFLICT_UNIMP_FG), 1,wxPENSTYLE_SOLID );
+	paPens[X_CHG_IMP  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SUB_NOTEQUAL_FG),   1,wxPENSTYLE_SOLID );
+	paPens[X_CON_IMP  ] = new wxPen( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_CONFLICT_FG),       1,wxPENSTYLE_SOLID );
 }
 
 void Glance::_freePens(wxPen ** paPens)
@@ -1296,25 +1296,25 @@ void Glance::_freePens(wxPen ** paPens)
 void Glance2::_getBrushes(wxBrush ** paBrushes)
 {
 	paBrushes[X__ZERO    ] = NULL;
-	paBrushes[X_EQ       ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_ALL_EQ_BG),        wxSOLID );
-	paBrushes[X_VOID     ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG),          wxSOLID );
-	paBrushes[X_OMITTED  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_OMIT_FG),          wxSOLID );
-	paBrushes[X_CHG_UNIMP] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_NONE_EQ_UNIMP_FG), wxSOLID );
+	paBrushes[X_EQ       ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_ALL_EQ_BG),        wxBRUSHSTYLE_SOLID );
+	paBrushes[X_VOID     ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG),          wxBRUSHSTYLE_SOLID );
+	paBrushes[X_OMITTED  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_OMIT_FG),          wxBRUSHSTYLE_SOLID );
+	paBrushes[X_CHG_UNIMP] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_NONE_EQ_UNIMP_FG), wxBRUSHSTYLE_SOLID );
 	paBrushes[X_CON_UNIMP] = NULL;
-	paBrushes[X_CHG_IMP  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_NONE_EQ_FG),       wxSOLID );
+	paBrushes[X_CHG_IMP  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_NONE_EQ_FG),       wxBRUSHSTYLE_SOLID );
 	paBrushes[X_CON_IMP  ] = NULL;
 }
 
 void Glance3::_getBrushes(wxBrush ** paBrushes)
 {
 	paBrushes[X__ZERO    ] = NULL;
-	paBrushes[X_EQ       ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_ALL_EQ_BG),         wxSOLID );
-	paBrushes[X_VOID     ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG),           wxSOLID );
-	paBrushes[X_OMITTED  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_OMIT_FG),           wxSOLID );
-	paBrushes[X_CHG_UNIMP] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SUB_UNIMP_FG),      wxSOLID );
-	paBrushes[X_CON_UNIMP] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_CONFLICT_UNIMP_FG), wxSOLID );
-	paBrushes[X_CHG_IMP  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SUB_NOTEQUAL_FG),   wxSOLID );
-	paBrushes[X_CON_IMP  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_CONFLICT_FG),       wxSOLID );
+	paBrushes[X_EQ       ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_ALL_EQ_BG),         wxBRUSHSTYLE_SOLID );
+	paBrushes[X_VOID     ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG),           wxBRUSHSTYLE_SOLID );
+	paBrushes[X_OMITTED  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_OMIT_FG),           wxBRUSHSTYLE_SOLID );
+	paBrushes[X_CHG_UNIMP] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SUB_UNIMP_FG),      wxBRUSHSTYLE_SOLID );
+	paBrushes[X_CON_UNIMP] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_CONFLICT_UNIMP_FG), wxBRUSHSTYLE_SOLID );
+	paBrushes[X_CHG_IMP  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SUB_NOTEQUAL_FG),   wxBRUSHSTYLE_SOLID );
+	paBrushes[X_CON_IMP  ] = new wxBrush( gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_CONFLICT_FG),       wxBRUSHSTYLE_SOLID );
 }
 
 void Glance::_freeBrushes(wxBrush ** paBrushes)

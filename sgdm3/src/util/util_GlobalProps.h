@@ -84,6 +84,32 @@ public:
 	void			saveCustomColorData(wxColourData * pData);	// save custom color data to global props
 	
 	wxString		dumpSupportInfo(void) const;
+
+	//////////////////////////////////////////////////////////////////
+	// light/dark appearance.
+	//
+	// color props (GPC in util_GlobalProps__defs.h) have separate light
+	// and dark values.  getColor()/setColor() (and getLong()/setLong() on
+	// a color prop) always work on the palette that is currently active.
+	// setDarkPalette() switches the palette and notifies everybody who
+	// watches a color prop.
+
+	bool			isDarkPalette(void) const;
+	void			setDarkPalette(bool bDark);
+
+	// return one of two colors depending on the active palette.  use this
+	// for the few colors that are not user-configurable.
+	wxColour		pickColor(const wxColour & clrLight, const wxColour & clrDark) const;
+
+	// while an instance of this exists, the light palette is used
+	// regardless of the appearance (for printing on white paper).
+	// no change notifications are sent.
+	class LightPaletteScope
+	{
+	public:
+		LightPaletteScope(void);
+		~LightPaletteScope(void);
+	};
 };
 
 //////////////////////////////////////////////////////////////////
