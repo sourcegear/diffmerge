@@ -129,7 +129,7 @@ void rs_ruleset_dlg::_init(wxWindow * pParent, const wxString & strTitle, bool b
 		m_pBookCtrl->AddPage( _createPanel_line(), _("Line Handling") );
 		m_pBookCtrl->AddPage( _createPanel_ctxt(), _("Content Handling") );
 		m_pBookCtrl->AddPage( _createPanel_equivalence(), _("Equivalence Mode") );
-		vSizerTop->Add( m_pBookCtrl, VAR, wxGROW|wxALIGN_CENTER_VERTICAL|wxALL, M);
+		vSizerTop->Add( m_pBookCtrl, VAR, wxGROW|wxALL, M);
 
 		// put horizontal line and set of ok/cancel buttons across the bottom of the dialog
 

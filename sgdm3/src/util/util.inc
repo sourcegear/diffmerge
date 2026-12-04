@@ -52,7 +52,8 @@ UTIL_SRCS=	../util/util_GlobalProps.cpp \
 
 ifeq ($(OS_NAME),Apple)
 UTIL_HDRS+=
-UTIL_SRCS+=	../util/util__mac__pasteboard.mm
+UTIL_SRCS+=	../util/util__mac__pasteboard.mm \
+		../util/util__mac__appearance.mm
 endif
 UTIL_LIB=	sgdm_util
 

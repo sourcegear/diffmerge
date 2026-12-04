@@ -33,7 +33,7 @@ BUILD_VERSION:=$(BUILD_MAJOR).$(BUILD_MINOR).$(BUILD_REVISION).$(BUILD_BUILDNUM)
 
 ##################################################################
 
-WXWIDGETS_VERSION:=3.2.6
+WXWIDGETS_VERSION:=3.3.4
 
 ##################################################################
 ## we use a private build of wxWidgets that was built by ../thirdparty.

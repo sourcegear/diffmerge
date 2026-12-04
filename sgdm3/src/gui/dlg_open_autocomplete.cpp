@@ -177,7 +177,7 @@ dlg_open_autocomplete::dlg_open_autocomplete(wxWindow * pParent, ToolBarType tbt
 														  m_strBrowse[0],
 														  wxDefaultPosition, wxSize(X_TEXT,-1),
 														  wxDIRP_USE_TEXTCTRL|wxDIRP_SMALL);
-				bs0->Add( m_pDirPickerCtrl[0], VAR, wxALIGN_CENTER_VERTICAL|wxGROW|wxALL, M);
+				bs0->Add( m_pDirPickerCtrl[0], VAR, wxGROW|wxALL, M);
 			}
 			else
 			{
@@ -187,7 +187,7 @@ dlg_open_autocomplete::dlg_open_autocomplete(wxWindow * pParent, ToolBarType tbt
 															wxFileSelectorDefaultWildcardStr,
 															wxDefaultPosition, wxSize(X_TEXT,-1),
 															wxFLP_USE_TEXTCTRL|wxFLP_SMALL);
-				bs0->Add( m_pFilePickerCtrl[0], VAR, wxALIGN_CENTER_VERTICAL|wxGROW|wxALL, M);
+				bs0->Add( m_pFilePickerCtrl[0], VAR, wxGROW|wxALL, M);
 			}
 		}
 		vSizerTop->Add(bs0,FIX,wxGROW|wxALL,M);
@@ -203,7 +203,7 @@ dlg_open_autocomplete::dlg_open_autocomplete(wxWindow * pParent, ToolBarType tbt
 														  m_strBrowse[1],
 														  wxDefaultPosition, wxSize(X_TEXT,-1),
 														  wxDIRP_USE_TEXTCTRL|wxDIRP_SMALL);
-				bs1->Add( m_pDirPickerCtrl[1], VAR, wxALIGN_CENTER_VERTICAL|wxGROW|wxALL, M);
+				bs1->Add( m_pDirPickerCtrl[1], VAR, wxGROW|wxALL, M);
 			}
 			else
 			{
@@ -213,7 +213,7 @@ dlg_open_autocomplete::dlg_open_autocomplete(wxWindow * pParent, ToolBarType tbt
 															wxFileSelectorDefaultWildcardStr,
 															wxDefaultPosition, wxSize(X_TEXT,-1),
 															wxFLP_USE_TEXTCTRL|wxFLP_SMALL);
-				bs1->Add( m_pFilePickerCtrl[1], VAR, wxALIGN_CENTER_VERTICAL|wxGROW|wxALL, M);
+				bs1->Add( m_pFilePickerCtrl[1], VAR, wxGROW|wxALL, M);
 			}
 		}
 		vSizerTop->Add(bs1,FIX,wxGROW|wxALL,M);
@@ -230,7 +230,7 @@ dlg_open_autocomplete::dlg_open_autocomplete(wxWindow * pParent, ToolBarType tbt
 															wxFileSelectorDefaultWildcardStr,
 															wxDefaultPosition, wxSize(X_TEXT,-1),
 															wxFLP_USE_TEXTCTRL|wxFLP_SMALL);
-				bs2->Add( m_pFilePickerCtrl[2], VAR, wxALIGN_CENTER_VERTICAL|wxGROW|wxALL, M);
+				bs2->Add( m_pFilePickerCtrl[2], VAR, wxGROW|wxALL, M);
 			}
 			vSizerTop->Add(bs2,FIX,wxGROW|wxALL,M);
 		}

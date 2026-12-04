@@ -59,7 +59,7 @@ void xt_tool_dlg::_init(wxWindow * pParent, const wxString & strTitle, bool bFir
 		m_pBookCtrl->AddPage( _createPanel_name(), _("Name") );
 		m_pBookCtrl->AddPage( _createPanel_gui2(), _("Diff") );
 		m_pBookCtrl->AddPage( _createPanel_gui3(), _("Merge") );
-		vSizerTop->Add( m_pBookCtrl, VAR, wxGROW|wxALIGN_CENTER_VERTICAL|wxALL, M);
+		vSizerTop->Add( m_pBookCtrl, VAR, wxGROW|wxALL, M);
 
 		// put horizontal line and set of ok/cancel buttons across the bottom of the dialog
 

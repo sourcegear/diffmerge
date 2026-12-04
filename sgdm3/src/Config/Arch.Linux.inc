@@ -49,6 +49,12 @@ ARCH:=x86_64
 ARCH_PACKAGE:=x86_64
 FLAVOR_ARCH:=$(FLAVOR).x64
 
+else ifeq ($(ARCH),aarch64)
+
+ARCH:=aarch64
+ARCH_PACKAGE:=aarch64
+FLAVOR_ARCH:=$(FLAVOR).arm64
+
 else
 $(error stop unknown architecture. ARCH is $(ARCH))
 endif
@@ -83,6 +89,12 @@ else ifeq ($(ARCH),amd64)
 ARCH:=x86_64
 ARCH_PACKAGE:=amd64
 FLAVOR_ARCH:=$(FLAVOR).x64
+
+else ifeq ($(ARCH),aarch64)
+
+ARCH:=aarch64
+ARCH_PACKAGE:=arm64
+FLAVOR_ARCH:=$(FLAVOR).arm64
 
 else
 $(error stop unknown architecture. ARCH is $(ARCH))

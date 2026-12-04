@@ -87,6 +87,7 @@ util_error util_file__is_shell_lnk(const wxString & pathname,
 #if defined(__WXMAC__)
 wxString	util__mac__get_system_search_text(void);
 void		util__mac__set_system_search_text(const wxString & str);
+void		util__mac__follow_system_appearance(void);
 #endif
 
 wxString util_string__format_unified_date_from_dtm(const wxDateTime & dtm,

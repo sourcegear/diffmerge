@@ -140,11 +140,15 @@ wxFont * util_font_create_font(long requestedPointSize, long requestedFamily, wx
 	// WXBUG but it needs help, especially on the mac.
 	// WXBUG
 
-	wxFont * pFont = new wxFont(requestedPointSize,requestedFamily,
-								wxFONTSTYLE_NORMAL,requestedFontWeight,
-//								false,
-								(requestedFontWeight == wxFONTWEIGHT_BOLD),	// also underline -- TODO remove this 
-								requestedFaceName,wxFONTENCODING_SYSTEM);
+	// requestedFamily holds a wxFONTFAMILY_ value (passed around as a long).
+
+	wxFont * pFont = new wxFont(wxFontInfo(requestedPointSize)
+								.Family((wxFontFamily)requestedFamily)
+								.Style(wxFONTSTYLE_NORMAL)
+								.Weight(requestedFontWeight)
+								.Underlined(requestedFontWeight == wxFONTWEIGHT_BOLD)	// also underline -- TODO remove this
+								.FaceName(requestedFaceName)
+								.Encoding(wxFONTENCODING_SYSTEM));
 
 //	wxLogTrace(wxTRACE_Messages,_T("util_font_create_font: [requested %d:%d:%s] yields [size %d][family %s][face %s][weight %d][enc %d][fixed %s] native [%s]"),
 //			   requestedPointSize,requestedFamily,requestedFaceName.wc_str(),

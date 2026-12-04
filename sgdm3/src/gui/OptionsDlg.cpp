@@ -33,6 +33,7 @@ BEGIN_EVENT_TABLE(OptionsDlg,wxDialog)
 	EVT_BUTTON(ID_FILE_OTHER_COLORS__RESTORE_DEFAULTS,	OptionsDlg::onButtonEvent_RestoreDefaults_file_other_colors)
 	EVT_BUTTON(ID_FILE_RULESETS__RESTORE_DEFAULTS,	OptionsDlg::onButtonEvent_RestoreDefaults_file_rulesets)
 	EVT_BUTTON(ID_MISC__RESTORE_DEFAULTS,			OptionsDlg::onButtonEvent_RestoreDefaults_misc)
+	EVT_BUTTON(ID_APPEARANCE__RESTORE_DEFAULTS,		OptionsDlg::onButtonEvent_RestoreDefaults_appearance)
 	EVT_BUTTON(ID_MESG__RESTORE_DEFAULTS,			OptionsDlg::onButtonEvent_RestoreDefaults_messages)
 #ifdef FEATURE_SHEX
 	EVT_BUTTON(ID_SHEX__HELP,						OptionsDlg::onButtonEvent_Shex_Help)
@@ -204,6 +205,7 @@ OptionsDlg::OptionsDlg(wxFrame * pFrame)
 		m_pBookCtrl->AddSubPage( createPanel_folder_colors(),			_("Folder Colors") );		kPage++;
 		m_pBookCtrl->AddSubPage( createPanel_folder_softmatch(),		_("Equivalence Mode") );	kPage++;
 
+		m_pBookCtrl->AddPage( createPanel_appearance(),				_("Appearance") );				kPage++;
 		m_pBookCtrl->AddPage( createPanel_messages(),       		_("Messages") );				kPageMessages = kPage++;
 #ifdef FEATURE_SHEX
 		m_pBookCtrl->AddPage( createPanel_shex(),					_("Explorer Integration") );	kPage++;
@@ -228,6 +230,7 @@ OptionsDlg::OptionsDlg(wxFrame * pFrame)
 		m_pBookCtrl->AddPage( createPanel_folder_colors(),		_("....Folder Colors") );
 		m_pBookCtrl->AddPage( createPanel_folder_softmatch(),	_("....Equivalence Mode") );
 
+		m_pBookCtrl->AddPage( createPanel_appearance(),			_("Appearance") );
 		m_pBookCtrl->AddPage( createPanel_messages(),       	_("Messages") );
 #ifdef FEATURE_SHEX
 		m_pBookCtrl->AddPage( createPanel_shex(),				_("Explorer Integration") );
@@ -235,7 +238,7 @@ OptionsDlg::OptionsDlg(wxFrame * pFrame)
 		m_pBookCtrl->AddPage( createPanel_external_tools(),		_("External Tools") );
 #endif
 
-		vSizerTop->Add( m_pBookCtrl, VAR, wxGROW|wxALIGN_CENTER_VERTICAL|wxALL, M);
+		vSizerTop->Add( m_pBookCtrl, VAR, wxGROW|wxALL, M);
 
 		// put horizontal line and set of ok/cancel buttons across the bottom of the dialog
 
@@ -261,6 +264,7 @@ OptionsDlg::OptionsDlg(wxFrame * pFrame)
 	//
 	//                  Force an extra re-fit on the panels with them.
 	vSizerTop->Fit(m_pPanelMisc);
+	vSizerTop->Fit(m_pPanelAppearance);
 	vSizerTop->Fit(m_pPanelFolderSoftMatch);
 #endif
 	
@@ -471,6 +475,13 @@ void OptionsDlg::preload_fields_misc(bool bDefault)
 	m_iMisc_MultiLineDetailLevel			= gpGlobalProps->getLong(GlobalProps::GPL_FILE_MULTILINE_DETAIL_LEVEL,               bDefault);
 }
 
+void OptionsDlg::preload_fields_appearance(bool bDefault)
+{
+	m_iAppearance = (int)gpGlobalProps->getLong(GlobalProps::GPL_MISC_APPEARANCE, bDefault);
+	if ((m_iAppearance < 0) || (m_iAppearance > 2))
+		m_iAppearance = 0;
+}
+
 void OptionsDlg::preload_fields_messages(bool bDefault)
 {
 	m_bMessages_ShowFilesEquivalentMsgBox    = ! gpGlobalProps->getBool(GlobalProps::GPL_VIEW_FILE_DONT_SHOW_FILES_EQUIVALENT_MSGBOX, bDefault);
@@ -547,6 +558,11 @@ void OptionsDlg::updateGlobalProps(void)
 #endif
 
 	save_fields_external_tools();
+
+	// must be last: the color pages hold the palette that was active
+	// when the dialog was opened and have to be saved into that one
+	// before a new appearance switches the active palette.
+	save_fields_appearance();
 }
 
 //////////////////////////////////////////////////////////////////
@@ -780,6 +796,11 @@ void OptionsDlg::save_fields_misc(void)
 	SAVE_LONG(GPL_FILE_MULTILINE_DETAIL_LEVEL, m_iMisc_MultiLineDetailLevel);
 }
 
+void OptionsDlg::save_fields_appearance(void)
+{
+	SAVE_LONG(GPL_MISC_APPEARANCE, m_iAppearance);
+}
+
 void OptionsDlg::save_fields_messages(void)
 {
 	SAVE_CHECK( GPL_VIEW_FILE_DONT_SHOW_FILES_EQUIVALENT_MSGBOX,     (! m_bMessages_ShowFilesEquivalentMsgBox   ) );
@@ -855,7 +876,7 @@ wxPanel * OptionsDlg::createPanel_folder_windows(void)
 			}
 			vSizerBody->Add(staticBoxSizerContent2, FIX, wxGROW | wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		vSizerTop->Add( new wxButton(pPanel,ID_FOLDER_WINDOWS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
 	}
@@ -935,7 +956,7 @@ wxPanel * OptionsDlg::createPanel_folder_filters(void)
 											wxGenericValidator(&m_bFolderFilters_IgnoreMatchupCase)),
 							 FIX, wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		vSizerTop->Add( new wxButton(pPanel,ID_FOLDER_FILTERS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
 	}
@@ -948,6 +969,14 @@ wxPanel * OptionsDlg::createPanel_folder_filters(void)
 }
 
 //////////////////////////////////////////////////////////////////
+
+static wxString _palette_hint(void)
+{
+	if (gpGlobalProps->isDarkPalette())
+		return _("These colors are used in Dark Mode.\nSwitch the Appearance to Light to edit the light colors.");
+	else
+		return _("These colors are used in Light Mode.\nSwitch the Appearance to Dark to edit the dark colors.");
+}
 
 wxPanel * OptionsDlg::createPanel_folder_colors(void)
 {
@@ -1031,9 +1060,15 @@ wxPanel * OptionsDlg::createPanel_folder_colors(void)
 			}
 			vSizerBody->Add(staticBoxSizerContent, FIX, wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
-		vSizerTop->Add( new wxButton(pPanel,ID_FOLDER_COLORS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
+		{
+			// the color pages edit the palette of the current appearance.
+			wxBoxSizer * hSizerBottom = new wxBoxSizer(wxHORIZONTAL);
+			hSizerBottom->Add( new wxStaticText(pPanel,wxID_ANY,_palette_hint()), VAR, wxALIGN_CENTER_VERTICAL|wxALL, M);
+			hSizerBottom->Add( new wxButton(pPanel,ID_FOLDER_COLORS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALL, M);
+			vSizerTop->Add(hSizerBottom, FIX, wxGROW, 0);
+		}
 	}
 	pPanel->SetSizer(vSizerTop);
 	vSizerTop->Fit(pPanel);
@@ -1140,7 +1175,7 @@ wxPanel * OptionsDlg::createPanel_folder_softmatch(void)
 			vSizerBody->Add(staticBoxSizerRuleset,FIX,wxGROW|wxALL,M);
 
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		// put [help]    [restore] buttons at bottom
 
@@ -1241,7 +1276,7 @@ wxPanel * OptionsDlg::createPanel_file_windows(void)
 			}
 			vSizerBody->Add(staticBoxSizerContent2, FIX, wxGROW | wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		vSizerTop->Add( new wxButton(pPanel,ID_FILE_WINDOWS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
 	}
@@ -1353,9 +1388,15 @@ wxPanel * OptionsDlg::createPanel_file_line_colors(void)
 			}
 			vSizerBody->Add(m_pNotebookPreviewFileLineColor, VAR, wxGROW | wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
-		vSizerTop->Add( new wxButton(pPanel,ID_FILE_LINE_COLORS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
+		{
+			// the color pages edit the palette of the current appearance.
+			wxBoxSizer * hSizerBottom = new wxBoxSizer(wxHORIZONTAL);
+			hSizerBottom->Add( new wxStaticText(pPanel,wxID_ANY,_palette_hint()), VAR, wxALIGN_CENTER_VERTICAL|wxALL, M);
+			hSizerBottom->Add( new wxButton(pPanel,ID_FILE_LINE_COLORS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALL, M);
+			vSizerTop->Add(hSizerBottom, FIX, wxGROW, 0);
+		}
 	}
 	pPanel->SetSizer(vSizerTop);
 	vSizerTop->Fit(pPanel);
@@ -1484,9 +1525,15 @@ wxPanel * OptionsDlg::createPanel_file_il_colors(void)
 			vSizerBody->Add(m_pNotebookPreviewFileILColor, VAR, wxGROW | wxALL, M);
 
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
-		vSizerTop->Add( new wxButton(pPanel,ID_FILE_IL_COLORS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
+		{
+			// the color pages edit the palette of the current appearance.
+			wxBoxSizer * hSizerBottom = new wxBoxSizer(wxHORIZONTAL);
+			hSizerBottom->Add( new wxStaticText(pPanel,wxID_ANY,_palette_hint()), VAR, wxALIGN_CENTER_VERTICAL|wxALL, M);
+			hSizerBottom->Add( new wxButton(pPanel,ID_FILE_IL_COLORS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALL, M);
+			vSizerTop->Add(hSizerBottom, FIX, wxGROW, 0);
+		}
 	}
 	pPanel->SetSizer(vSizerTop);
 	vSizerTop->Fit(pPanel);
@@ -1592,9 +1639,15 @@ wxPanel * OptionsDlg::createPanel_file_other_colors(void)
 			}
 			vSizerBody->Add(staticBoxSizerOther, FIX, wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
-		vSizerTop->Add( new wxButton(pPanel,ID_FILE_OTHER_COLORS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
+		{
+			// the color pages edit the palette of the current appearance.
+			wxBoxSizer * hSizerBottom = new wxBoxSizer(wxHORIZONTAL);
+			hSizerBottom->Add( new wxStaticText(pPanel,wxID_ANY,_palette_hint()), VAR, wxALIGN_CENTER_VERTICAL|wxALL, M);
+			hSizerBottom->Add( new wxButton(pPanel,ID_FILE_OTHER_COLORS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALL, M);
+			vSizerTop->Add(hSizerBottom, FIX, wxGROW, 0);
+		}
 	}
 	pPanel->SetSizer(vSizerTop);
 	vSizerTop->Fit(pPanel);
@@ -1688,7 +1741,7 @@ wxPanel * OptionsDlg::createPanel_file_rulesets(void)
 			}
 			vSizerBody->Add(staticBoxRulesetSizer, VAR, wxGROW|wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		vSizerTop->Add( new wxButton(pPanel,ID_FILE_RULESETS__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
 	}
@@ -1768,7 +1821,7 @@ wxPanel * OptionsDlg::createPanel_misc(void)
 			}
 			vSizerBody->Add(staticBoxSizerContent3, FIX, wxGROW | wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		vSizerTop->Add( new wxButton(pPanel,ID_MISC__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
 	}
@@ -1776,6 +1829,43 @@ wxPanel * OptionsDlg::createPanel_misc(void)
 	vSizerTop->Fit(pPanel);
 
 	m_pPanelMisc = pPanel;
+
+	return pPanel;
+}
+
+wxPanel * OptionsDlg::createPanel_appearance(void)
+{
+	preload_fields_appearance(false);
+
+	wxPanel * pPanel = new wxPanel(m_pBookCtrl, ID_APPEARANCE__PANEL);
+
+	wxBoxSizer * vSizerTop = new wxBoxSizer(wxVERTICAL);
+	{
+		wxBoxSizer * vSizerBody = new wxBoxSizer(wxVERTICAL);
+		{
+			// order must match gui_app::APPEARANCE_...
+			wxString astrAppearance[3] = { _("Use &System Setting"), _("&Light"), _("&Dark") };
+			vSizerBody->Add( new wxRadioBox(pPanel,ID_APPEARANCE__RADIO,_("&Appearance"),
+											wxDefaultPosition,wxDefaultSize,
+											3,astrAppearance,
+											1,wxRA_SPECIFY_COLS,
+											wxGenericValidator(&m_iAppearance)),
+							 FIX, wxGROW|wxALL, M);
+
+			vSizerBody->Add( new wxStaticText(pPanel,wxID_ANY,
+											  _("Light and Dark each have their own set of colors.\n"
+												"The color pages always show the colors of the appearance\n"
+												"that is currently in use.")),
+							 FIX, wxALL, M);
+		}
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
+
+		vSizerTop->Add( new wxButton(pPanel,ID_APPEARANCE__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
+	}
+	pPanel->SetSizer(vSizerTop);
+	vSizerTop->Fit(pPanel);
+
+	m_pPanelAppearance = pPanel;
 
 	return pPanel;
 }
@@ -1842,7 +1932,7 @@ wxPanel * OptionsDlg::createPanel_messages(void)
 			}
 			vSizerBody->Add(staticBoxSizerContent1, FIX, wxGROW | wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		vSizerTop->Add( new wxButton(pPanel,ID_MESG__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
 	}
@@ -1876,7 +1966,7 @@ wxPanel * OptionsDlg::createPanel_shex(void)
 			}
 			vSizerBody->Add(staticBoxSizerContent2, FIX, wxGROW | wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		// put [help]    [restore] buttons at bottom
 
@@ -1955,7 +2045,7 @@ wxPanel * OptionsDlg::createPanel_external_tools(void)
 			}
 			vSizerBody->Add(staticBoxExternalToolsSizer, VAR, wxGROW|wxALL, M);
 		}
-		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALIGN_CENTRE | wxALL, M);
+		vSizerTop->Add(vSizerBody, VAR, wxGROW | wxALL, M);
 
 		vSizerTop->Add( new wxButton(pPanel,ID_XT__RESTORE_DEFAULTS,_("Restore Defaults")), FIX, wxALIGN_RIGHT|wxALL, M);
 	}
@@ -2093,6 +2183,12 @@ void OptionsDlg::onButtonEvent_RestoreDefaults_misc(wxCommandEvent & /*e*/)
 
 	m_pSpinIntralineThreshold->SetValue(m_iMisc_IntralineThreshold);
 	m_pSpinInterlineThreshold->SetValue(m_iMisc_InterlineThreshold);
+}
+
+void OptionsDlg::onButtonEvent_RestoreDefaults_appearance(wxCommandEvent & /*e*/)
+{
+	preload_fields_appearance(true);
+	m_pPanelAppearance->TransferDataToWindow();
 }
 
 void OptionsDlg::onButtonEvent_RestoreDefaults_messages(wxCommandEvent & /*e*/)
@@ -2991,7 +3087,7 @@ void OptionsDlg::drawPreview(_preview * pPreview, wxDC & dc, TNdxPreview ndxPrev
 
 	// background will be specified when text is drawn
 
-	dc.SetBackgroundMode(wxSOLID);
+	dc.SetBackgroundMode(wxBRUSHSTYLE_SOLID);
 
 	// draw example text depending on the ndx given.
 
@@ -3412,8 +3508,8 @@ void OptionsDlg::drawPreview(_preview * pPreview, wxDC & dc, TNdxPreview ndxPrev
 void OptionsDlg::_drawPreviewVoid(wxDC & dc,
 								  int x, int y, int width, int height)
 {
-	wxPen penNone(*wxBLACK,1,wxTRANSPARENT);		// a "no pen" pen -- needed for DrawRectangle() when we don't want borders
-	wxBrush brushHatch(m_clrFileColorVoidFG, wxBDIAGONAL_HATCH);
+	wxPen penNone(*wxBLACK,1,wxPENSTYLE_TRANSPARENT);		// a "no pen" pen -- needed for DrawRectangle() when we don't want borders
+	wxBrush brushHatch(m_clrFileColorVoidFG, wxBRUSHSTYLE_BDIAGONAL_HATCH);
 	wxBrush brushVoidBG(m_clrFileColorVoidBG);
 
 	dc.SetPen(penNone);
@@ -3427,7 +3523,7 @@ void OptionsDlg::_drawPreviewRectangle(wxDC & dc,
 									   int x, int y, int width, int height,
 									   const wxColor & clr)
 {
-	wxPen penNone(*wxBLACK,1,wxTRANSPARENT);		// a "no pen" pen -- needed for DrawRectangle() when we don't want borders
+	wxPen penNone(*wxBLACK,1,wxPENSTYLE_TRANSPARENT);		// a "no pen" pen -- needed for DrawRectangle() when we don't want borders
 	wxBrush brush(clr);
 
 	dc.SetPen(penNone);

@@ -821,7 +821,7 @@ void ViewFilePanel::_OnPaint(wxPaintEvent & /*e*/)
 
 	UTIL_PERF_START_CLOCK(sszKey_paint_init_1);
 
-	dc.SetBackgroundMode(wxSOLID);				// background of text will be drawn.
+	dc.SetBackgroundMode(wxBRUSHSTYLE_SOLID);				// background of text will be drawn.
 
 	int kSync = getSync();
 	bool bMerge = (m_nrTopPanels==3);
@@ -858,10 +858,10 @@ void ViewFilePanel::_OnPaint(wxPaintEvent & /*e*/)
 	wxColour colorTextBg;
 	wxColour colorSelectionBg = gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_SELECTION_BG);
 
-	wxPen penHRule(colorLineNrFg, PIXELS_HRULE, wxSOLID);
-	wxPen penNone(*wxBLACK,1,wxTRANSPARENT);		// a "no pen" pen -- needed for DrawRectangle() when we don't want borders
+	wxPen penHRule(colorLineNrFg, PIXELS_HRULE, wxPENSTYLE_SOLID);
+	wxPen penNone(*wxBLACK,1,wxPENSTYLE_TRANSPARENT);		// a "no pen" pen -- needed for DrawRectangle() when we don't want borders
 
-	wxBrush brushVoidHatch(gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG), wxBDIAGONAL_HATCH);	// hatched brush for filling voids
+	wxBrush brushVoidHatch(gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_FG), wxBRUSHSTYLE_BDIAGONAL_HATCH);	// hatched brush for filling voids
 	wxBrush brushVoidBG   (gpGlobalProps->getColor(GlobalProps::GPL_FILE_COLOR_VOID_BG));	// background behind hatched brush
 
 	wxBrush brushEOL;
@@ -1212,7 +1212,7 @@ void ViewFilePanel::_OnPaint(wxPaintEvent & /*e*/)
 		{
 			// draw (manual-alignment) MARK as a full-height line with a pair of dashed lines thru the middle
 
-			wxPen penDot(colorLineNrFg,1,wxDOT_DASH);
+			wxPen penDot(colorLineNrFg,1,wxPENSTYLE_DOT_DASH);
 			dc.SetPen(penDot);
 
 			wxCoord yMid = y + (yPixelsPerRow/2);
@@ -1268,7 +1268,7 @@ void ViewFilePanel::_OnPaint(wxPaintEvent & /*e*/)
 	{
 		// draw vertical line between line numbers and document area
 	
-		wxPen penBar(colorLineNrFg, PIXELS_LEFT_MARGIN_BAR, wxSOLID);
+		wxPen penBar(colorLineNrFg, PIXELS_LEFT_MARGIN_BAR, wxPENSTYLE_SOLID);
 	
 		dc.SetPen(penBar);
 		dc.DrawLine(xPixelBar,0,xPixelBar,yPixelsClientSize);
@@ -1283,7 +1283,7 @@ void ViewFilePanel::_OnPaint(wxPaintEvent & /*e*/)
 		// draw the new "current patch" highlighting.
 		// Not sure I need to add yet another new color.
 
-		wxPen penDot(colorSelectionBg,1,wxDOT);
+		wxPen penDot(colorSelectionBg,1,wxPENSTYLE_DOT);
 		dc.SetPen(penDot);
 		
 		wxCoord y0 = (yRowPatchFirst-yRowThumb) * yPixelsPerRow;

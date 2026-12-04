@@ -17,7 +17,7 @@ MODE:=Debug
 ## set ARCH, ARCH_PACKAGE based upon the compiler selected by vcvarsall.bat
 include ../src/Config/Arch.$(OS_NAME).inc
 
-WXWIDGETS_VERSION:=3.2.6
+WXWIDGETS_VERSION:=3.3.4
 
 ##################################################################
 ## the name of the archive we downloaded.

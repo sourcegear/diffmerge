@@ -1,6 +1,19 @@
 // util_GlobalProps__defs.h
 // define global props.  this file is included multiple times.
 //////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////
+// GPC(id,path,def,darkdef) defines a color property.  it behaves like
+// a GPL, but has a second value (with its own default) that is used
+// while the dark appearance is active.  the dark value is stored under
+// the key "Dark/<path>".  include sites that don't care about this
+// get a plain GPL.
+//////////////////////////////////////////////////////////////////
+
+#ifndef GPC
+#define GPC(id,path,def,darkdef)	GPL(id,path,def)
+#define GPC__DEFINED_LOCALLY
+#endif
+
 //
 // we have several classes of global properties.
 // 
@@ -98,64 +111,64 @@ GPL(FOLDER_SHOW_HIDE_FLAGS,					_T("Folder/ShowFlags"),			0xffffffff)	// default
 
 	// all colors are type 2
 
-GPL(FILE_COLOR_WINDOW_BG,		_T("File/Color/Window/bg"),				0xffffff)		// white
+GPC(FILE_COLOR_WINDOW_BG,		_T("File/Color/Window/bg"),				0xffffff,	0x1e1e1e)		// white
 
-GPL(FILE_COLOR_OMIT_BG,			_T("File/Color/Omit/bg"),				0xf8f8f8)
-GPL(FILE_COLOR_OMIT_FG,			_T("File/Color/Omit/fg"),				0x808080)
+GPC(FILE_COLOR_OMIT_BG,			_T("File/Color/Omit/bg"),				0xf8f8f8,	0x262626)
+GPC(FILE_COLOR_OMIT_FG,			_T("File/Color/Omit/fg"),				0x808080,	0x8a8a8a)
 
-GPL(FILE_COLOR_ALL_EQ_BG,		_T("File/Color/AllEqual/bg"),			0xffffff)		// white
-GPL(FILE_COLOR_ALL_EQ_FG,		_T("File/Color/AllEqual/fg"),			0x000000)		// black
-GPL(FILE_COLOR_ALL_EQ_UNIMP_FG,	_T("File/Color/AllEqual/Unimp/fg"),		0x000000)
-
-
-GPL(FILE_COLOR_NONE_EQ_BG,		_T("File/Color/NoneEqual/bg"),			0xf8f0f0)
-GPL(FILE_COLOR_NONE_EQ_IL_BG,	_T("File/Color/NoneEqual/IL/bg"),		0xffd2c8)
-GPL(FILE_COLOR_NONE_EQ_FG,		_T("File/Color/NoneEqual/fg"),			0xd20000)
-GPL(FILE_COLOR_NONE_EQ_UNIMP_FG,_T("File/Color/NoneEqual/Unimp/fg"),	0x87493d)
+GPC(FILE_COLOR_ALL_EQ_BG,		_T("File/Color/AllEqual/bg"),			0xffffff,	0x1e1e1e)		// white
+GPC(FILE_COLOR_ALL_EQ_FG,		_T("File/Color/AllEqual/fg"),			0x000000,	0xd4d4d4)		// black
+GPC(FILE_COLOR_ALL_EQ_UNIMP_FG,	_T("File/Color/AllEqual/Unimp/fg"),		0x000000,	0xd4d4d4)
 
 
-GPL(FILE_COLOR_CONFLICT_BG,			_T("File/Color/Conflict/bg"),		0xffffd0)
-GPL(FILE_COLOR_CONFLICT_IL_BG,		_T("File/Color/Conflict/IL/bg"),	0xffd2c8)
-GPL(FILE_COLOR_CONFLICT_FG,			_T("File/Color/Conflict/fg"),		0xd20000)
-GPL(FILE_COLOR_CONFLICT_UNIMP_FG,	_T("File/Color/Conflict/Unimp/fg"),	0x87493d)
-
-GPL(FILE_COLOR_SUB_EQUAL_BG,		_T("File/Color/SubEqual/bg"),			0xf0f8f0)
-GPL(FILE_COLOR_SUB_EQUAL_IL_BG,		_T("File/Color/SubEqual/IL/bg"),		0xc0fac0)
-GPL(FILE_COLOR_SUB_EQUAL_FG,		_T("File/Color/SubEqual/fg"),			0x008000)
-
-GPL(FILE_COLOR_SUB_NOTEQUAL_BG,		_T("File/Color/SubNotEqual/bg"),		0xf2f2ff)
-GPL(FILE_COLOR_SUB_NOTEQUAL_IL_BG,	_T("File/Color/SubNotEqual/IL/bg"),		0xdbdbff)
-GPL(FILE_COLOR_SUB_NOTEQUAL_FG,		_T("File/Color/SubNotEqual/fg"),		0x000080)
-
-GPL(FILE_COLOR_SUB_UNIMP_FG,	_T("File/Color/Sum/Unimp/fg"),			0x629588)
-
-GPL(FILE_COLOR_EOL_UNKNOWN_FG,	_T("File/Color/EolUnknown/fg"),			0xc0c0c0)
+GPC(FILE_COLOR_NONE_EQ_BG,		_T("File/Color/NoneEqual/bg"),			0xf8f0f0,	0x3b2626)
+GPC(FILE_COLOR_NONE_EQ_IL_BG,	_T("File/Color/NoneEqual/IL/bg"),		0xffd2c8,	0x713232)
+GPC(FILE_COLOR_NONE_EQ_FG,		_T("File/Color/NoneEqual/fg"),			0xd20000,	0xff8a80)
+GPC(FILE_COLOR_NONE_EQ_UNIMP_FG,_T("File/Color/NoneEqual/Unimp/fg"),	0x87493d,	0xc9958a)
 
 
-GPL(FILE_COLOR_LINENR_FG,		_T("File/Color/LineNr/fg"),				0x629588)
-GPL(FILE_COLOR_LINENR_BG,		_T("File/Color/LineNr/bg"),				0xffffff)
+GPC(FILE_COLOR_CONFLICT_BG,			_T("File/Color/Conflict/bg"),		0xffffd0,	0x3a3720)
+GPC(FILE_COLOR_CONFLICT_IL_BG,		_T("File/Color/Conflict/IL/bg"),	0xffd2c8,	0x713232)
+GPC(FILE_COLOR_CONFLICT_FG,			_T("File/Color/Conflict/fg"),		0xd20000,	0xff8a80)
+GPC(FILE_COLOR_CONFLICT_UNIMP_FG,	_T("File/Color/Conflict/Unimp/fg"),	0x87493d,	0xc9958a)
 
-GPL(FILE_COLOR_CARET_FG,		_T("File/Color/Caret/fg"),				0x000000)		// black
+GPC(FILE_COLOR_SUB_EQUAL_BG,		_T("File/Color/SubEqual/bg"),			0xf0f8f0,	0x1f3322)
+GPC(FILE_COLOR_SUB_EQUAL_IL_BG,		_T("File/Color/SubEqual/IL/bg"),		0xc0fac0,	0x2c5a34)
+GPC(FILE_COLOR_SUB_EQUAL_FG,		_T("File/Color/SubEqual/fg"),			0x008000,	0x7fd98c)
 
-GPL(FILE_COLOR_VOID_FG,			_T("File/Color/Void/fg"),				0xdddddd)
-GPL(FILE_COLOR_VOID_BG,			_T("File/Color/Void/bg"),				0xffffff)
+GPC(FILE_COLOR_SUB_NOTEQUAL_BG,		_T("File/Color/SubNotEqual/bg"),		0xf2f2ff,	0x24273f)
+GPC(FILE_COLOR_SUB_NOTEQUAL_IL_BG,	_T("File/Color/SubNotEqual/IL/bg"),		0xdbdbff,	0x363e72)
+GPC(FILE_COLOR_SUB_NOTEQUAL_FG,		_T("File/Color/SubNotEqual/fg"),		0x000080,	0x9cb0ff)
 
-GPL(FILE_COLOR_SELECTION_FG,		_T("File/Color/Selection/fg"),			0xffffff)
-GPL(FILE_COLOR_SELECTION_BG,		_T("File/Color/Selection/bg"),			0x0000ff)
+GPC(FILE_COLOR_SUB_UNIMP_FG,	_T("File/Color/Sum/Unimp/fg"),			0x629588,	0x82b8aa)
+
+GPC(FILE_COLOR_EOL_UNKNOWN_FG,	_T("File/Color/EolUnknown/fg"),			0xc0c0c0,	0x6a6a6a)
 
 
-GPL(FOLDER_COLOR_DIFFERENT_FG,	_T("Folder/Color/Different/fg"),	0xd20000)
-GPL(FOLDER_COLOR_DIFFERENT_BG,	_T("Folder/Color/Different/bg"),	0xf8f0f0)
-GPL(FOLDER_COLOR_EQUAL_FG,		_T("Folder/Color/Equal/fg"),		0x000000)
-GPL(FOLDER_COLOR_EQUAL_BG,		_T("Folder/Color/Equal/bg"),		0xffffff)
-GPL(FOLDER_COLOR_EQUIVALENT_FG,	_T("Folder/Color/Equivalent/fg"),	0x808080)
-GPL(FOLDER_COLOR_EQUIVALENT_BG,	_T("Folder/Color/Equivalent/bg"),	0xf8f8f8)
-GPL(FOLDER_COLOR_FOLDERS_FG,	_T("Folder/Color/Folders/fg"),		0x000000)
-GPL(FOLDER_COLOR_FOLDERS_BG,	_T("Folder/Color/Folders/bg"),		0xffffff)
-GPL(FOLDER_COLOR_PEERLESS_FG,	_T("Folder/Color/Peerless/fg"),		0x0000c8)
-GPL(FOLDER_COLOR_PEERLESS_BG,	_T("Folder/Color/Peerless/bg"),		0xffffff)
-GPL(FOLDER_COLOR_ERROR_FG,		_T("Folder/Color/Error/fg"),		0xff0000)
-GPL(FOLDER_COLOR_ERROR_BG,		_T("Folder/Color/Error/bg"),		0xffffe0)
+GPC(FILE_COLOR_LINENR_FG,		_T("File/Color/LineNr/fg"),				0x629588,	0x7fa89d)
+GPC(FILE_COLOR_LINENR_BG,		_T("File/Color/LineNr/bg"),				0xffffff,	0x1e1e1e)
+
+GPC(FILE_COLOR_CARET_FG,		_T("File/Color/Caret/fg"),				0x000000,	0xffffff)		// black
+
+GPC(FILE_COLOR_VOID_FG,			_T("File/Color/Void/fg"),				0xdddddd,	0x454545)
+GPC(FILE_COLOR_VOID_BG,			_T("File/Color/Void/bg"),				0xffffff,	0x1e1e1e)
+
+GPC(FILE_COLOR_SELECTION_FG,		_T("File/Color/Selection/fg"),			0xffffff,	0xffffff)
+GPC(FILE_COLOR_SELECTION_BG,		_T("File/Color/Selection/bg"),			0x0000ff,	0x2f5f9e)
+
+
+GPC(FOLDER_COLOR_DIFFERENT_FG,	_T("Folder/Color/Different/fg"),	0xd20000,	0xff8a80)
+GPC(FOLDER_COLOR_DIFFERENT_BG,	_T("Folder/Color/Different/bg"),	0xf8f0f0,	0x3b2626)
+GPC(FOLDER_COLOR_EQUAL_FG,		_T("Folder/Color/Equal/fg"),		0x000000,	0xd4d4d4)
+GPC(FOLDER_COLOR_EQUAL_BG,		_T("Folder/Color/Equal/bg"),		0xffffff,	0x1e1e1e)
+GPC(FOLDER_COLOR_EQUIVALENT_FG,	_T("Folder/Color/Equivalent/fg"),	0x808080,	0x9a9a9a)
+GPC(FOLDER_COLOR_EQUIVALENT_BG,	_T("Folder/Color/Equivalent/bg"),	0xf8f8f8,	0x262626)
+GPC(FOLDER_COLOR_FOLDERS_FG,	_T("Folder/Color/Folders/fg"),		0x000000,	0xd4d4d4)
+GPC(FOLDER_COLOR_FOLDERS_BG,	_T("Folder/Color/Folders/bg"),		0xffffff,	0x1e1e1e)
+GPC(FOLDER_COLOR_PEERLESS_FG,	_T("Folder/Color/Peerless/fg"),		0x0000c8,	0x80aaff)
+GPC(FOLDER_COLOR_PEERLESS_BG,	_T("Folder/Color/Peerless/bg"),		0xffffff,	0x1e1e1e)
+GPC(FOLDER_COLOR_ERROR_FG,		_T("Folder/Color/Error/fg"),		0xff0000,	0xff6b6b)
+GPC(FOLDER_COLOR_ERROR_BG,		_T("Folder/Color/Error/bg"),		0xffffe0,	0x3a3720)
 
 	// all window sizes/positions are type 1
 
@@ -277,6 +290,7 @@ GPL(PRINT_DATA_PAPER_ID,		_T("PrintData/PaperId"),		wxPAPER_LETTER)			// paper-i
 GPS(PRINT_DATA_PRINTER_NAME,	_T("PrintData/PrinterName"),	_T(""))
 GPL(PRINT_DATA_QUALITY,			_T("PrintData/Quality"),		wxPRINT_QUALITY_HIGH)
 
+GPL(MISC_APPEARANCE,                   _T("Misc/Appearance"),		0)			// 0=follow system, 1=light, 2=dark (see gui_app::applyAppearance())
 GPL(MISC_PRINT_ACROSS,                  _T("Misc/Print/Across"),		true)		// print 1a,1b,1c,2a,2b,... or 1a,2a,3a,...1b,2b,... (a type 2)
 GPL(MISC_REQUIRE_FINAL_EOL,             _T("Misc/RequireFinalEOL"),		true)		// append final EOL chars if necessary when saving
 GPL(MISC_AUTOSAVE_INTERVAL,             _T("Misc/AutoSaveInterval"),	100)		// every n edits
@@ -360,3 +374,7 @@ GPL(FOLDER_SOFTMATCH_RULESET_ALLOW_DEFAULT,		_T("Folder/SoftMatch/RulesetAllowDe
 GPL(FOLDER_QUICKMATCH_ENABLED, _T("Folder/QuickMatch/Enabled"), 0)						// make them turn this on, since it is an approximation
 GPS(FOLDER_QUICKMATCH_SUFFIX,  _T("Folder/QuickMatch/Suffixes"), _T("m4a m4p mov mp3 wav"))
 
+#ifdef GPC__DEFINED_LOCALLY
+#undef GPC
+#undef GPC__DEFINED_LOCALLY
+#endif

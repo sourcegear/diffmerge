@@ -184,7 +184,7 @@ bool ViewPrintoutFolder::OnPrintPage(int kPage)
 	//////////////////////////////////////////////////////////////////
 
 	dc->SetPen(*wxBLACK_PEN);
-	dc->SetBackgroundMode(wxTRANSPARENT);
+	dc->SetBackgroundMode(wxBRUSHSTYLE_TRANSPARENT);
 	dc->SetBrush(*wxTRANSPARENT_BRUSH);
 	dc->SetTextForeground( wxColor(0x00,0x00,0x00) );
 

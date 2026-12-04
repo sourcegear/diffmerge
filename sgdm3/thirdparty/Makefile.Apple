@@ -16,7 +16,7 @@ MODE:=Release
 ## set ARCH, ARCH_PACKAGE
 include ../src/Config/Arch.$(OS_NAME).inc
 
-VERSION:=3.2.6
+VERSION:=3.3.4
 
 ##################################################################
 ## the name of the archive we downloaded.
@@ -84,7 +84,6 @@ COMMON_OPTIONS=				\
 		--with-osx_cocoa	\
 		--enable-monolithic	\
 		$(MY_UNIV)		\
-		--enable-unicode	\
 		--disable-shared	\
         --with-libtiff=builtin \
         --with-regex=builtin \

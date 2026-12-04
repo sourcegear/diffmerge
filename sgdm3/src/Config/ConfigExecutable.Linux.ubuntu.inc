@@ -39,11 +39,11 @@ $(TARGET):	$(OBJS) $(MY_EXEDEPS)
 	@# when building the .deb package because they are actually
 	@# enforced when our package is installed.  so the following
 	@# hack strips them out.
+	@# (wxWidgets 3.3 uses ATK directly, so -latk-1.0 must stay.)
 	@(							\
 	  X="$(MY_LD_FLAGS) $(MY_LD_LIBS) $(WX_CXX_LIBS)";	\
 	  Y=`echo $$X				\
 	     | sed 's|-ljpeg||g'		\
-	     | sed 's|-latk-1.0||g'		\
 	     | sed 's|-lrt||g'			\
 	     | sed 's|-lgmodule-2.0||g'		\
 	     | sed 's|-lfreetype||g'		\

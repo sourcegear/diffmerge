@@ -15,7 +15,7 @@ MODE:=Release
 ## set FLAVOR, ARCH, ARCH_PACKAGE
 include ../src/Config/Arch.$(OS_NAME).inc
 
-VERSION:=3.2.6
+VERSION:=3.3.4
 
 ##################################################################
 ## the name of the archive we downloaded.
@@ -51,7 +51,6 @@ OBJ_PATHNAME=$(SRC_PATHNAME)/obj
 
 COMMON_OPTIONS=				\
 		--enable-monolithic	\
-		--enable-unicode	\
 		--without-expat		\
 		--disable-shared	\
 		--disable-richtext	\

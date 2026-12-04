@@ -25,6 +25,7 @@ public:
 	wxPanel *			createPanel_file_other_colors(void);
 	wxPanel *			createPanel_file_rulesets(void);
 	wxPanel *			createPanel_misc(void);
+	wxPanel *			createPanel_appearance(void);
 	wxPanel *			createPanel_messages(void);
 #ifdef FEATURE_SHEX
 	wxPanel *			createPanel_shex(void);
@@ -52,6 +53,7 @@ private:
 	wxPanel *			m_pPanelFileOtherColors;
 	wxPanel *			m_pPanelFileRulesets;
 	wxPanel *			m_pPanelMisc;
+	wxPanel *			m_pPanelAppearance;
 	wxPanel *			m_pPanelMessages;
 #ifdef FEATURE_SHEX
 	wxPanel *			m_pPanelShEx;
@@ -199,6 +201,10 @@ private:
 						ID_FONTS__STATIC_PRINTER_FOLDER,
 						ID_FONTS__EDIT_PRINTER_FOLDER_FONT,
 
+						ID_APPEARANCE__PANEL,
+						ID_APPEARANCE__RADIO,
+						ID_APPEARANCE__RESTORE_DEFAULTS,
+
 						ID_MESG__PANEL,
 						ID_MESG__SHOW_FILES_EQUIVALENT_MSGBOX,
 						ID_MESG__SHOW_AUTOMERGE_CONFLICTS_MSGBOX,
@@ -263,6 +269,7 @@ public:
 	void				preload_fields_file_other_colors(bool bDefault);
 	void				preload_fields_file_rulesets(bool bDefault);
 	void				preload_fields_misc(bool bDefault);
+	void				preload_fields_appearance(bool bDefault);
 	void				preload_fields_messages(bool bDefault);
 #ifdef FEATURE_SHEX
 	void				preload_fields_shex(bool bDefault);
@@ -280,6 +287,7 @@ public:
 	void				save_fields_file_other_colors(void);
 	void				save_fields_file_rulesets(void);
 	void				save_fields_misc(void);
+	void				save_fields_appearance(void);
 	void				save_fields_messages(void);
 #ifdef FEATURE_SHEX
 	void				save_fields_shex(void);
@@ -297,6 +305,7 @@ public:
 	void				onButtonEvent_RestoreDefaults_file_other_colors(wxCommandEvent & e);
 	void				onButtonEvent_RestoreDefaults_file_rulesets(wxCommandEvent & e);
 	void				onButtonEvent_RestoreDefaults_misc(wxCommandEvent & e);
+	void				onButtonEvent_RestoreDefaults_appearance(wxCommandEvent & e);
 	void				onButtonEvent_RestoreDefaults_messages(wxCommandEvent & e);
 #ifdef FEATURE_SHEX
 	void				onButtonEvent_Shex_Help(wxCommandEvent & e);
@@ -467,6 +476,7 @@ public:
 	int					m_iMisc_InterlineThreshold;
 	int					m_iMisc_DetailLevel;		// must be "int" for generic validator
 	int					m_iMisc_MultiLineDetailLevel;
+	int					m_iAppearance;				// GPL_MISC_APPEARANCE, "int" for generic validator
 
 	int					m_iSoftMatch_Mode;
 	wxString			m_strSoftMatchSimpleSuffix;

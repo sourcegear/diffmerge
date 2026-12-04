@@ -247,8 +247,8 @@ void dlg_auto_merge::_populate_list(void)
 {
 	wxString strBlanks(_T(' '),20);		// blank padding for unused cells -- keeps the auto-column-width stuff working/honest.
 
-	m_pListCtrl->SetBackgroundColour(*wxWHITE);
-	m_pListCtrl->SetTextColour(*wxBLACK);
+	m_pListCtrl->SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOX));
+	m_pListCtrl->SetTextColour(wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOXTEXT));
 
 	long nrItems = m_pPatchSet->getNrPatches();
 	wxASSERT_MSG( (nrItems > 0), _T("Coding Error") );
@@ -425,7 +425,7 @@ void dlg_auto_merge::onCtxMenuEvent_Apply(wxCommandEvent & /*e*/)
 	m_pListCtrl->SetItem(kItem,COL_STATUS,_("Apply"),IMG_CHECK);
 
 	//m_pListCtrl->SetItemBackgroundColour(kItem,*wxWHITE);		// TODO get this to work
-	m_pListCtrl->SetItemTextColour(kItem,*wxBLACK);
+	m_pListCtrl->SetItemTextColour(kItem,wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOXTEXT));
 }
 
 void dlg_auto_merge::onCtxMenuEvent_Omit(wxCommandEvent & /*e*/)
@@ -488,7 +488,7 @@ void dlg_auto_merge::onCtxMenuEvent_Command(wxCommandEvent & e)
 	m_pListCtrl->SetItem(kItem,COL_ACTION,strAction);
 
 	//m_pListCtrl->SetItemBackgroundColour(kItem,*wxWHITE);		// TODO get this to work
-	m_pListCtrl->SetItemTextColour(kItem,*wxBLACK);
+	m_pListCtrl->SetItemTextColour(kItem,wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOXTEXT));
 }
 
 //////////////////////////////////////////////////////////////////
