@@ -80,6 +80,7 @@ BEGIN_EVENT_TABLE(gui_app, wxApp)
 
 	EVT_QUERY_END_SESSION(gui_app::onQueryEndSession)
 	EVT_END_SESSION(gui_app::onEndSession)
+	EVT_SYS_COLOUR_CHANGED(gui_app::onSysColourChanged)
 
 END_EVENT_TABLE();
 
@@ -132,6 +133,8 @@ void gui_app::_cleanup(void)
 	DELETEP(gpViewFolderListItemAttr);
 	DELETEP(gpRsRuleSetTable);
 	DELETEP(gpXtToolTable);
+	if (gpGlobalProps)
+		gpGlobalProps->delLongCB(GlobalProps::GPL_MISC_APPEARANCE, _cb_appearance, this);
 	DELETEP(gpGlobalProps);		// must be last -- since objects may have GP Callbacks installed.
 }
 
@@ -223,6 +226,11 @@ bool gui_app::OnInit(void)
 
 	gpGlobalProps = new GlobalProps(VER_REG_APP_NAME, VER_REG_VENDOR);
 	gpGlobalProps->OnInit();
+
+	// apply the light/dark appearance from the options.  on Windows
+	// this must happen before we create any windows.
+	applyAppearance();
+	gpGlobalProps->addLongCB(GlobalProps::GPL_MISC_APPEARANCE, _cb_appearance, this);
 
 	if (!_OnInit_cl_args())		// this calls base class OnInit() and deals with command line processing.
 	{
@@ -795,3 +803,63 @@ void gui_app::onEndSession(wxCloseEvent & /*e*/)
 	wxLogTrace(wxTRACE_Messages, _T("gui_app:onEndSession() end..."));
 }
 
+//////////////////////////////////////////////////////////////////
+
+void gui_app::onSysColourChanged(wxSysColourChangedEvent & e)
+{
+	// the system appearance (light/dark) may have changed.  windows
+	// get this event (and pass it on to us) one by one, so we may
+	// see it several times; setDarkPalette() only notifies the color
+	// watchers when the palette actually changes.
+
+	if (gpGlobalProps)
+		gpGlobalProps->setDarkPalette( _isDarkAppearance() );
+
+	e.Skip();
+}
+
+//////////////////////////////////////////////////////////////////
+
+bool gui_app::_isDarkAppearance(void) const
+{
+	switch (gpGlobalProps->getLong(GlobalProps::GPL_MISC_APPEARANCE))
+	{
+	case APPEARANCE_LIGHT:	return false;
+	case APPEARANCE_DARK:	return true;
+	default:				return wxSystemSettings::GetAppearance().IsDark();
+	}
+}
+
+void gui_app::applyAppearance(void)
+{
+	// set the appearance (system/light/dark) chosen in the options
+	// and switch our own color palette to match.
+
+	switch (gpGlobalProps->getLong(GlobalProps::GPL_MISC_APPEARANCE))
+	{
+	case APPEARANCE_LIGHT:
+		SetAppearance(Appearance::Light);
+		break;
+
+	case APPEARANCE_DARK:
+		SetAppearance(Appearance::Dark);
+		break;
+
+	default:
+#if defined(__WXMAC__)
+		util__mac__follow_system_appearance();
+#else
+		SetAppearance(Appearance::System);
+#endif
+		break;
+	}
+
+	gpGlobalProps->setDarkPalette( _isDarkAppearance() );
+}
+
+void gui_app::_cb_appearance(void * pThis, const util_cbl_arg & /*arg*/)
+{
+	// the appearance was changed in the options dialog.
+
+	((gui_app *)pThis)->applyAppearance();
+}

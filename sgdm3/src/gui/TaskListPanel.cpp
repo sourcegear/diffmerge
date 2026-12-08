@@ -200,8 +200,8 @@ void TaskListPanel_AutoMerge::_define_columns(void)
 	liCol.SetMask(wxLIST_MASK_TEXT);
 	m_pListCtrl->InsertColumn(COL_DESCRIPTION,liCol);
 
-	m_pListCtrl->SetBackgroundColour(*wxWHITE);
-	m_pListCtrl->SetTextColour(*wxBLACK);
+	m_pListCtrl->SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOX));
+	m_pListCtrl->SetTextColour(wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOXTEXT));
 }
 
 void TaskListPanel_AutoMerge::_populate_list(void)
@@ -279,7 +279,7 @@ void TaskListPanel_AutoMerge::_set_listctrl_fields(long ndxInList, de_patch * pD
 	case POP_INSERT_R:
 	case POP_REPLACE_L:
 	case POP_REPLACE_R:
-		m_pListCtrl->SetItemTextColour(ndxInList,*wxBLACK);
+		m_pListCtrl->SetItemTextColour(ndxInList,wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOXTEXT));
 		break;
 
 	case POP_IGNORE:
@@ -524,11 +524,11 @@ void TaskListPanel_AutoMerge::_set_stale(void)
 	// and besides, they may want to scroll thru it and remember what their
 	// choices were before we go away.
 
-	m_pListCtrl->SetBackgroundColour(wxColour(0xe0,0xe0,0xe0));
-	m_pListCtrl->SetTextColour(wxColour(0x70,0x70,0x70));
+	m_pListCtrl->SetBackgroundColour(gpGlobalProps->pickColor(wxColour(0xe0,0xe0,0xe0), wxColour(0x2a,0x2a,0x2a)));
+	m_pListCtrl->SetTextColour(gpGlobalProps->pickColor(wxColour(0x70,0x70,0x70), wxColour(0x80,0x80,0x80)));
 	long nrItems = m_pListCtrl->GetItemCount();
 	for (long kItem=0; kItem<nrItems; kItem++)
-		m_pListCtrl->SetItemTextColour(kItem,wxColour(0x70,0x70,0x70));
+		m_pListCtrl->SetItemTextColour(kItem,gpGlobalProps->pickColor(wxColour(0x70,0x70,0x70), wxColour(0x80,0x80,0x80)));
 	m_pListCtrl->Refresh();
 
 	_enable_apply();
@@ -563,8 +563,8 @@ void TaskListPanel_AutoMerge::_set_stale(void)
 			wxFont font(pStaticText->GetFont());
 			font.SetWeight(wxFONTWEIGHT_BOLD);
 			pStaticText->SetFont(font);
-			pStaticText->SetBackgroundColour(wxColour(0xff,0xff,0xd8));
-			pStaticText->SetForegroundColour(*wxRED);
+			pStaticText->SetBackgroundColour(gpGlobalProps->pickColor(wxColour(0xff,0xff,0xd8), wxColour(0x4a,0x45,0x24)));
+			pStaticText->SetForegroundColour(gpGlobalProps->pickColor(*wxRED, wxColour(0xff,0x6b,0x6b)));
 			vSizer->Add( pStaticText, FIX, wxGROW, 0);
 		}
 		m_pPanelError->SetSizer(vSizer);

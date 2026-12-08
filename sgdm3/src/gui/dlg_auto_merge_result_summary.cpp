@@ -86,8 +86,8 @@ dlg_auto_merge_result_summary::dlg_auto_merge_result_summary(wxWindow * pParent,
 			wxFont font(pStaticText->GetFont());
 			font.SetWeight(wxFONTWEIGHT_BOLD);
 			pStaticText->SetFont(font);
-			pStaticText->SetBackgroundColour(wxColour(0xff,0xff,0xd8));
-			pStaticText->SetForegroundColour(*wxRED);
+			pStaticText->SetBackgroundColour(gpGlobalProps->pickColor(wxColour(0xff,0xff,0xd8), wxColour(0x4a,0x45,0x24)));
+			pStaticText->SetForegroundColour(gpGlobalProps->pickColor(*wxRED, wxColour(0xff,0x6b,0x6b)));
 			vSizerTop->Add( pStaticText, FIX, wxGROW|wxLEFT|wxRIGHT|wxBOTTOM, M);
 		}
 		
@@ -135,8 +135,8 @@ void dlg_auto_merge_result_summary::_define_columns(void)
 //	liCol.SetMask(wxLIST_MASK_TEXT);
 //	m_pListCtrl->InsertColumn(COL_CONFLICTS,liCol);
 
-	m_pListCtrl->SetBackgroundColour(*wxWHITE);
-	m_pListCtrl->SetTextColour(*wxBLACK);
+	m_pListCtrl->SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOX));
+	m_pListCtrl->SetTextColour(wxSystemSettings::GetColour(wxSYS_COLOUR_LISTBOXTEXT));
 }
 
 long dlg_auto_merge_result_summary::_populate_list(void)
