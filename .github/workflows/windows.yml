@@ -1,0 +1,87 @@
+name: build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build_windows_x86:
+    #if: ${{ false }}  # disable for now
+    runs-on: windows-2022
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+    - name: rm link
+      run: |
+        rm /usr/bin/link
+
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 0
+        path: "diffmerge"
+
+    - name: Configure build for x86
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: amd64_x86
+
+    - name: Build
+      run: |
+        cd diffmerge/sgdm3
+        BUILDNUM=${{github.run_number}} CSID=${{github.sha}} TARGET_PLATFORM=x86 make -f Makefile.Windows
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: DiffMerge_5.0.0.${{github.run_number}}.dev_x86.msi
+        if-no-files-found: error
+        path: diffmerge/builds/Windows/i686/Release/DiffMerge_5.0.0.${{github.run_number}}.dev_x86.msi
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: DiffMerge_5_0_0_${{github.run_number}}_dev_x86.zip
+        if-no-files-found: error
+        path: diffmerge/builds/Windows/i686/Release/DiffMerge_5_0_0_${{github.run_number}}_dev_x86.zip
+
+  build_windows_x64:
+    #if: ${{ false }}  # disable for now
+    runs-on: windows-2022
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+    - name: rm link
+      run: |
+        rm /usr/bin/link
+
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 0
+        path: "diffmerge"
+
+    - name: Configure build for x64
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: amd64
+
+    - name: Build
+      run: |
+        cd diffmerge/sgdm3
+        BUILDNUM=${{github.run_number}} CSID=${{github.sha}} TARGET_PLATFORM=x64 make -f Makefile.Windows
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: DiffMerge_5.0.0.${{github.run_number}}.dev_x64.msi
+        if-no-files-found: error
+        path: diffmerge/builds/Windows/amd64/Release/DiffMerge_5.0.0.${{github.run_number}}.dev_x64.msi
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: DiffMerge_5_0_0_${{github.run_number}}_dev_x64.zip
+        if-no-files-found: error
+        path: diffmerge/builds/Windows/amd64/Release/DiffMerge_5_0_0_${{github.run_number}}_dev_x64.zip
+
+
