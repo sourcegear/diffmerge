@@ -38,6 +38,30 @@ bool gui_app::_OnInit_cl_args(void)
 	// As a side effect of this, we also need to catch
 	// OnCmdLineHelp() to actually display the help.
 
+#if defined(__WXMSW__)
+	// help GIT use us.  GIT gives /dev/null on command line when diffing
+	// the first version of a file with the (non-existant) previous version.
+	// see item:13303.
+	// On Windows, wxCmdLineParser treats '/' as a switch character (as well as '-'),
+	// causing failure and misleading error message.
+	// Rewrite argument as "NUL", but poi_item::getDateTimeModified() should handle it.
+	std::vector<wxString> aArgs(argc);
+	std::vector<wxChar*> apArgs(argc);
+	bool bRewrote = false;
+	for (int k=0; k<argc; k++)
+	{
+		aArgs[k] = argv[k];
+		if (aArgs[k].CmpNoCase(_T("/dev/null")) == 0)
+		{
+			aArgs[k] = _T("NUL");
+			bRewrote = true;
+		}
+		apArgs[k] = const_cast<wxChar*>(aArgs[k].t_str());
+	}
+	if (bRewrote)
+		argv.Init(argc, apArgs.data());
+#endif
+
 	wxMessageOutput * moOld = wxMessageOutput::Set( new MessageOutputString() );
 	bool bContinue = wxApp::OnInit();
 	delete wxMessageOutput::Set(moOld);
