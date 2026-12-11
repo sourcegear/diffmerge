@@ -150,6 +150,16 @@ util_error poi_item::getDateTimeModified(wxDateTime * pDTM) const
 
 	util_logToString uLog(&err.refExtraInfo());
 
+#if defined(__WXMSW__)
+	// help GIT use us - see "/dev/null" replaced by "NUL" in gui_app::_OnInit_cl_args().
+	// "NUL" doesn't pass wxFileName::FileExists() because it is a character-special file.
+	if (m_filename.GetName().CmpNoCase(_T("NUL")) == 0)
+	{
+		(*pDTM) = wxDateTime((time_t)0);
+		return err;
+	}
+#endif
+
 // TODO 2013/09/10 see if this calls wxStat or wxLstat....
 	if (!m_filename.GetTimes(NULL,pDTM,NULL))
 		err.set(util_error::UE_CANNOT_STAT_FILE);
