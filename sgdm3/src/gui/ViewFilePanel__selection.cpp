@@ -488,17 +488,13 @@ bool ViewFilePanel::_getTextFromClipboard(wxTextDataObject & tdo)
 	if (!wxTheClipboard->Open())
 		return false;
 	
-	if (wxTheClipboard->IsSupported(wxDF_TEXT))
+	bool bGotText = false;
+	if (wxTheClipboard->IsSupported(wxDF_UNICODETEXT) || wxTheClipboard->IsSupported(wxDF_TEXT))
 	{
-		wxTheClipboard->GetData(tdo);
-		wxTheClipboard->Close();
-		return true;
+		bGotText = wxTheClipboard->GetData(tdo);
 	}
-	else
-	{
-		wxTheClipboard->Close();
-		return false;
-	}
+	wxTheClipboard->Close();
+	return bGotText;
 }
 
 //////////////////////////////////////////////////////////////////
